@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "GitHub Profile Analyzer API",
+    "description": "Collection for GitHub Profile Analyzer — Node.js Intern Assignment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "BASE_URL", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/",
+        "description": "Check API is running"
+      }
+    },
+    {
+      "name": "Analyze Profile",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/profiles/analyze/torvalds",
+        "description": "Fetch GitHub data for 'torvalds', compute insights, and store in DB. Replace username in URL."
+      }
+    },
+    {
+      "name": "Get All Profiles",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{BASE_URL}}/api/profiles?page=1&limit=10&sortBy=followers&order=DESC",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "profiles"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" },
+            { "key": "sortBy", "value": "followers", "description": "followers | public_repos | total_stars | analyzed_at | profile_completeness_score" },
+            { "key": "order", "value": "DESC" }
+          ]
+        },
+        "description": "List all analyzed profiles with pagination and sorting"
+      }
+    },
+    {
+      "name": "Get Single Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/profiles/torvalds",
+        "description": "Fetch stored insights for a specific username"
+      }
+    },
+    {
+      "name": "Compare Profiles",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{BASE_URL}}/api/profiles/compare?users=torvalds,gaearon",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "profiles", "compare"],
+          "query": [
+            { "key": "users", "value": "torvalds,gaearon", "description": "Comma-separated usernames (max 5)" }
+          ]
+        },
+        "description": "Compare multiple GitHub profiles side-by-side"
+      }
+    },
+    {
+      "name": "Delete Profile",
+      "request": {
+        "method": "DELETE",
+        "url": "{{BASE_URL}}/api/profiles/torvalds",
+        "description": "Remove a stored profile from the database"
+      }
+    }
+  ]
+}
